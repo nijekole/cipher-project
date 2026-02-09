@@ -1,0 +1,16 @@
+C:\Users\ACER\source\repos\ProjekatZastita\bin\Debug\net8.0-windows\ProjekatZastita.exe
+C:\Users\ACER\source\repos\ProjekatZastita\bin\Debug\net8.0-windows\ProjekatZastita.deps.json
+C:\Users\ACER\source\repos\ProjekatZastita\bin\Debug\net8.0-windows\ProjekatZastita.runtimeconfig.json
+C:\Users\ACER\source\repos\ProjekatZastita\bin\Debug\net8.0-windows\ProjekatZastita.dll
+C:\Users\ACER\source\repos\ProjekatZastita\bin\Debug\net8.0-windows\ProjekatZastita.pdb
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.Form1.resources
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.csproj.GenerateResource.cache
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.AssemblyInfoInputs.cache
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.AssemblyInfo.cs
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.csproj.CoreCompileInputs.cache
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.dll
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\refint\ProjekatZastita.dll
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.pdb
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.genruntimeconfig.cache
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ref\ProjekatZastita.dll

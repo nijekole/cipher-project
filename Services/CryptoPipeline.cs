@@ -39,6 +39,8 @@ public sealed class CryptoPipeline
         await using var input = new FileStream(inputPath, FileMode.Open, FileAccess.Read, FileShare.Read);
 
         var cipher = CreateCipher(appliedCipher, keyMaterial);
+        if (cipher is PcbcModeCipher pcbcEnc)
+            pcbcEnc.ResetState();
         await using var payloadStream = new MemoryStream();
         await EncryptStreamZeroPadAsync(input, payloadStream, cipher, ct);
         payloadStream.Position = 0;
@@ -64,6 +66,8 @@ public sealed class CryptoPipeline
             await using var output = new FileStream(outPath, FileMode.Create, FileAccess.Write, FileShare.None);
 
             var cipher = CreateCipher(header.EncryptionAlgorithm, keyMaterial);
+            if (cipher is PcbcModeCipher pcbcDec)
+                pcbcDec.ResetState();
             await DecryptStreamZeroPadAsync(payloadStream, output, cipher, header.FileSizeBytes, ct);
             return outPath;
         }

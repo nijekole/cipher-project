@@ -14,3 +14,4 @@ C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\refint\Proje
 C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.pdb
 C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.genruntimeconfig.cache
 C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ref\ProjekatZastita.dll
+C:\Users\ACER\source\repos\ProjekatZastita\obj\Debug\net8.0-windows\ProjekatZastita.sourcelink.json

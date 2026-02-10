@@ -309,6 +309,8 @@ namespace ProjekatZastita
                 // Set shared key for TCP communication
                 _tcp.SetSharedKey(txtKey.Text);
 
+                _logger.Info($"TCP SEND TARGET: {txtHost.Text}:{(int)nudDestPort.Value}");
+
                 var expectedPlainHash = await Services.CryptoPipeline.ComputeSha256Async(ofd.FileName);
                 await _tcp.SendFileAsync(txtHost.Text, (int)nudDestPort.Value, info.EncodedFilePath, expectedPlainHash);
                 _logger.Info($"SEND OK: {Path.GetFileName(info.EncodedFilePath)}");

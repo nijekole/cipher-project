@@ -91,6 +91,7 @@ Aplikacija podržava **sve tipove** fajlova:
 
 Projekat kreiran u sklopu kursa **Zaštita Informacija**  
 Elektronski fakultet, Univerzitet u Nišu  
+Petar Kostić
 
 ---
 

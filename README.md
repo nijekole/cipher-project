@@ -1,102 +1,110 @@
-## 📋 O projektu
+# 📋 About the Project
 
-**ProjekatZastita** je C# WinForms aplikacija razvijena kao deo kursa **Zaštita Informacija**. Aplikacija omogućava potpuno sigurnu razmenu fajlova između računara korišćenjem kriptografskih algoritama.
+**Cipher-project** is a **C# WinForms application** developed as part of the **Information Security** course.
+The application enables **secure file exchange between computers** using cryptographic algorithms.
 
-### Osnovne funkcionalnosti:
+## Core Features
 
-- ✅ Enkripcija i dekripcija bilo kog tipa fajla
-- ✅ Automatska detekcija novih fajlova (FileSystemWatcher)
-- ✅ TCP komunikacija sa hash verifikacijom
-- ✅ JSON metadata header za svaki fajl
-- ✅ Real-time logging svih operacija
+* ✅ Encryption and decryption of **any file type**
+* ✅ **Automatic detection of new files** using FileSystemWatcher
+* ✅ **TCP communication with hash verification**
+* ✅ **JSON metadata header** for every file
+* ✅ **Real-time logging** of all operations
 
 ---
 
-## 🔐 Implementirani Kriptografski Algoritmi
+# 🔐 Implemented Cryptographic Algorithms
 
-### **Foursquare Cipher**
-- Klasična šifra sa dva 16×16 substituciona kvadrata
-- Generiše matricu od 256 pozicija (0x00-0xFF) iz ključa
-- Procesira bajtove u parovima
-- Simetrična enkripcija
+## Foursquare Cipher
 
-### **LEA-128 (Lightweight Encryption Algorithm)**
-- Južnokorejski blok cipher (128-bit blok, 128-bit ključ)
-- 24 runde ARX operacija (Addition, Rotation, XOR)
-- Key schedule generiše 144 round keys
-- Optimizovan za softverske implementacije
+* Classical cipher using **two 16×16 substitution squares**
+* Generates a **256-position matrix (0x00–0xFF)** from a key
+* Processes **bytes in pairs**
+* **Symmetric encryption**
 
-### **PCBC Mode (Propagating Cipher Block Chaining)**
-- Mod rada primenjen na LEA cipher
-- XOR sa prethodnim plaintext-om i ciphertext-om
-- IV (Initialization Vector) iz shared key-a
-- Propagacija grešaka kroz blokove
+## LEA-128 (Lightweight Encryption Algorithm)
 
-## 🏗️ Arhitektura i Struktura
+* South Korean **block cipher** (128-bit block, 128-bit key)
+* **24 rounds** of ARX operations (**Addition, Rotation, XOR**)
+* Key schedule generates **144 round keys**
+* Optimized for **software implementations**
 
-### **Organizacija Projekta:**
+## PCBC Mode (Propagating Cipher Block Chaining)
+
+* Mode of operation applied to the **LEA cipher**
+* XOR with the **previous plaintext and ciphertext**
+* **IV (Initialization Vector)** derived from the shared key
+* **Error propagation across blocks**
+
+---
+
+# 🏗️ Architecture and Structure
+
+## Project Organization
+
 ```
 ProjekatZastita/
 │
 ├── Models/
-│   ├── AppSettings.cs              # Konfiguracija (putanje, TCP port)
-│   ├── FileMetadataHeader.cs       # JSON struktura za metadata
-│   └── EncodedFileInfo.cs          # Wrapper objekat
+│   ├── AppSettings.cs              # Configuration (paths, TCP port)
+│   ├── FileMetadataHeader.cs       # JSON metadata structure
+│   └── EncodedFileInfo.cs          # Wrapper object
 │
 ├── Services/
-│   ├── CryptoPipeline.cs           # Glavni servis - enkripcija/dekripcija flow
-│   ├── FileHeaderService.cs        # Čitanje/pisanje .pze header-a
-│   ├── TcpFileTransferService.cs   # TCP server/client komunikacija
+│   ├── CryptoPipeline.cs           # Main service - encryption/decryption flow
+│   ├── FileHeaderService.cs        # Reading/writing .pze header
+│   ├── TcpFileTransferService.cs   # TCP server/client communication
 │   ├── FswService.cs               # FileSystemWatcher wrapper
-│   └── Logger.cs                   # Asinhron logging
+│   └── Logger.cs                   # Asynchronous logging
 │
 ├── Services/Crypto/
-│   ├── ICipher.cs                  # Interface za šifre
-│   ├── FoursquareCipher.cs         # Foursquare implementacija
-│   ├── LeaCipher.cs                # LEA-128 implementacija
-│   └── PcbcModeCipher.cs           # PCBC mod wrapper
+│   ├── ICipher.cs                  # Cipher interface
+│   ├── FoursquareCipher.cs         # Foursquare implementation
+│   ├── LeaCipher.cs                # LEA-128 implementation
+│   └── PcbcModeCipher.cs           # PCBC mode wrapper
 │
 └── Form1.cs                        # GUI (WinForms)
 ```
 
-## 🛠️ Korišćene Tehnologije
+---
 
-- **C#** / **.NET 8.0**
-- **WinForms** - Desktop GUI
-- **System.Net.Sockets** - TCP komunikacija
-- **System.IO.FileSystemWatcher** - Automatska detekcija fajlova
-- **System.Security.Cryptography** - SHA-256 hash-ing
-- **System.Text.Json** - JSON serijalizacija metadata
-- **Async/Await pattern** - Asinhrone operacije
-- **Event-driven architecture** - FSW i TCP eventing
+# 🛠️ Technologies Used
+
+* **C# / .NET 8.0**
+* **WinForms** – Desktop GUI
+* **System.Net.Sockets** – TCP communication
+* **System.IO.FileSystemWatcher** – Automatic file detection
+* **System.Security.Cryptography** – SHA-256 hashing
+* **System.Text.Json** – JSON metadata serialization
+* **Async/Await pattern** – Asynchronous operations
+* **Event-driven architecture** – FSW and TCP eventing
 
 ---
 
-## 📊 Podržani Tipovi Fajlova
+# 📊 Supported File Types
 
-Aplikacija podržava **sve tipove** fajlova:
+The application supports **all file types**:
 
-- **Tekstualni**: `.txt`, `.md`, `.csv`, `.json`, `.xml`
-- **Dokumenti**: `.docx`, `.pdf`, `.xlsx`, `.pptx`
-- **Slike**: `.jpg`, `.png`, `.gif`, `.bmp`, `.webp`
-- **Video**: `.mp4`, `.avi`, `.mkv`, `.mov`
-- **Audio**: `.mp3`, `.wav`, `.flac`
-- **Binarni**: `.exe`, `.dll`, `.bin`, `.zip`
+* **Text files:** `.txt`, `.md`, `.csv`, `.json`, `.xml`
+* **Documents:** `.docx`, `.pdf`, `.xlsx`, `.pptx`
+* **Images:** `.jpg`, `.png`, `.gif`, `.bmp`, `.webp`
+* **Video:** `.mp4`, `.avi`, `.mkv`, `.mov`
+* **Audio:** `.mp3`, `.wav`, `.flac`
+* **Binary files:** `.exe`, `.dll`, `.bin`, `.zip`
 
-**Streaming obrada** omogućava rad sa velikim fajlovima (testiran do 500 MB).
+**Streaming processing** allows working with **large files** (tested up to **500 MB**).
 
 ---
 
-## 👨‍💻 Autor
+# 👨‍💻 Author
 
-Projekat kreiran u sklopu kursa **Zaštita Informacija**  
-Elektronski fakultet, Univerzitet u Nišu  
+Project created as part of the **Information Security** course
+**Faculty of Electronic Engineering, University of Niš**
 Petar Kostić
 
 ---
 
-## 📄 Napomena
+# 📄 Note
 
-Implementirani kriptografski algoritmi su razvijeni u **edukativne svrhe** i nisu testirani za produkcijsku upotrebu. Za realne sigurnosne potrebe koristite etablirane kriptografske biblioteke.
-
----
+The implemented cryptographic algorithms were developed for **educational purposes** and have **not been tested for production use**.
+For real security applications, use **well-established cryptographic libraries**.
